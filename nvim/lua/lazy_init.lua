@@ -20,6 +20,7 @@ return (require("lazy")).setup({
         },
       })
     end,
+    version="*",
   },
   -- {
   --   'saghen/blink.indent',
@@ -64,7 +65,8 @@ return (require("lazy")).setup({
     cmd = {
       "Git",
       "Gdiffsplit",
-    }
+    },
+    pin = true,
   },
   -- {
   --   "colomb8/mc-cavallo.nvim",
@@ -83,25 +85,32 @@ return (require("lazy")).setup({
       { mode = "v", "<c-n>" },
       "<c-n>", "<c-Up>", "<c-Down>",
     },
-    init = function() vim.g.VM_theme = "codedark" end
+    init = function() vim.g.VM_theme = "codedark" end,
+    pin = true,
   },
   {
     "godlygeek/tabular",
     lazy = true,
     cmd = { "Tabularize", },
+    pin = true,
   },
   {
     "tpope/vim-abolish",
     lazy = true,
     cmd = { "Abolish", "Subvert" },
     keys = { "crs", "crm", "crc", "cru", "cr-", "cr.", "cr ", "crt" },
+    pin = true,
   },
-  "wellle/targets.vim",
   {
-    "mattn/emmet-vim",
-    lazy = true,
-    keys = { mode = "i", "<c-y>" },
+    "wellle/targets.vim",
+    pin = true,
   },
+  -- {
+  --   "mattn/emmet-vim",
+  --   lazy = true,
+  --   keys = { mode = "i", "<c-y>" },
+  --   pin = true,
+  -- },
   -- {
   --   "FooSoft/vim-argwrap",
   --   lazy = true,
@@ -121,7 +130,8 @@ return (require("lazy")).setup({
     config = function() require("heirline_init3") end,
     dependencies = {
       "rebelot/kanagawa.nvim",
-    }
+    },
+    version = "*",
   },
   -- {
   --   "utilyre/barbecue.nvim",
@@ -142,7 +152,7 @@ return (require("lazy")).setup({
     "AndrewRadev/deleft.vim",
     lazy = true,
     init = function() vim.g.deleft_mapping = "<leader>dh" end,
-    keys = { "<leader>dh" }
+    keys = { "<leader>dh" },
   },
   {
     "neovim/nvim-lspconfig",
@@ -151,61 +161,62 @@ return (require("lazy")).setup({
       -- "nvimtools/none-ls.nvim",
       -- "nvim-lua/plenary.nvim",
       "SmiteshP/nvim-navic",
-    }
+    },
+    version = "*",
   },
   {
     "stevearc/conform.nvim",
     tag = "stable",
     config = function() require "conform_init" end,
+    version = "*",
   },
   {
     "mfussenegger/nvim-lint",
     config = function() require "lint_init" end,
   },
-  {
-    "hrsh7th/nvim-cmp",
-    lazy = true,
-    event = { "InsertEnter" },
-    config = function() require("cmp_init") end,
-    dependencies = {
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-nvim-lua",
-      "hrsh7th/cmp-nvim-lsp",
-      "saadparwaiz1/cmp_luasnip",
-      "hrsh7th/cmp-path",
-      "hrsh7th/cmp-cmdline",
-      "hrsh7th/cmp-nvim-lsp-signature-help",
-    },
-  },
-  "hrsh7th/cmp-nvim-lsp",
-
-  -- { 'saghen/blink.compat', config = true, lazy = true },
   -- {
-  --   'saghen/blink.cmp',
-  --   version = 'v0.*',
-  --   dependencies = { 'L3MON4D3/LuaSnip', 'saghen/blink.compat' },
-  --   config = function()
-  --     require("words");
-  --     require("blink.cmp").setup {
-  --       keymap = { preset = 'default' },
-  --       signature = { enabled = true },
-  --       sources = {
-  --         default = {
-  --           'lsp', 'path', 'buffer', 'words', 'snippets', "cmdline"
-  --         },
-  --         providers = {
-  --           words = {
-  --             name = 'words',
-  --             module = 'blink.compat.source',
-  --           }
-  --         }
-  --       },
-  --       snippets = { preset = 'luasnip' },
-  --     }
-  --   end,
+  --   "hrsh7th/nvim-cmp",
+  --   lazy = true,
+  --   event = { "InsertEnter" },
+  --   config = function() require("cmp_init") end,
+  --   dependencies = {
+  --     "hrsh7th/cmp-buffer",
+  --     "hrsh7th/cmp-nvim-lua",
+  --     "hrsh7th/cmp-nvim-lsp",
+  --     "saadparwaiz1/cmp_luasnip",
+  --     "hrsh7th/cmp-path",
+  --     "hrsh7th/cmp-cmdline",
+  --     "hrsh7th/cmp-nvim-lsp-signature-help",
+  --   },
   -- },
+  -- "hrsh7th/cmp-nvim-lsp",
 
-  { "nvim-lua/lsp_extensions.nvim", lazy = true },
+  { 'saghen/blink.compat', config = true, lazy = true, version = '*' },
+  {
+    'saghen/blink.cmp',
+    version = 'v1.*',
+    dependencies = { 'L3MON4D3/LuaSnip', 'saghen/blink.compat' },
+    config = function()
+      require("words");
+      require("blink.cmp").setup {
+        keymap = { preset = 'default' },
+        signature = { enabled = true },
+        sources = {
+          default = {
+            'lsp', 'path', 'buffer', 'words', 'snippets', "cmdline"
+          },
+          providers = {
+            words = {
+              name = 'words',
+              module = 'blink.compat.source',
+            }
+          }
+        },
+        snippets = { preset = 'luasnip' },
+      }
+    end,
+  },
+
   {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
@@ -219,11 +230,17 @@ return (require("lazy")).setup({
       "MunifTanjim/nui.nvim",
     },
   },
-  { "vim-scripts/BufOnly.vim", lazy = true, cmd = { "BOnly" } },
+  {
+    "vim-scripts/BufOnly.vim",
+    lazy = true,
+    cmd = { "BOnly" },
+    pin = true,
+  },
   -- { "dbeniamine/todo.txt-vim", ft = { "todo" }, lazy = true },
   {
     "houtsnip/vim-emacscommandline",
     init = function() vim.g.EmacsCommandLineSearchCommandLineDisable = 1 end,
+    pin = true,
   },
   {
     "RRethy/vim-illuminate",
@@ -231,8 +248,8 @@ return (require("lazy")).setup({
       require("illuminate").configure({ providers = { "regex" }, delay = 0 })
     end,
   },
-  { "junegunn/gv.vim", lazy = true, cmd = { "GV" } },
-  { "lambdalisue/suda.vim", lazy = true, cmd = { "SudaWrite" } },
+  -- { "junegunn/gv.vim", lazy = true, cmd = { "GV" } },
+  { "lambdalisue/suda.vim", lazy = true, cmd = { "SudaWrite" }, pin = true },
   -- {
   --   "tyru/eskk.vim",
   --   init = function()
@@ -284,7 +301,7 @@ return (require("lazy")).setup({
   --     })
   --   end,
   -- },
-  { "powerman/vim-plugin-AnsiEsc", lazy = true, cmd = { "AnsiEsc" } },
+  { "powerman/vim-plugin-AnsiEsc", lazy = true, cmd = { "AnsiEsc" }, pin = true },
   -- {
   --   "numToStr/Comment.nvim",
   --   lazy = true,
@@ -299,12 +316,13 @@ return (require("lazy")).setup({
       vim.g.disable_rainbow_hover = 1
     end
   },
-  { "AndrewRadev/bufferize.vim", lazy = true, cmd = { "Bufferize" } },
+  { "AndrewRadev/bufferize.vim", lazy = true, cmd = { "Bufferize" }, pin = true },
   {
     "L3MON4D3/LuaSnip",
     lazy = true,
     config = function() require("luasnip_init") end,
     dependencies = { "rafamadriz/friendly-snippets" },
+    version = '*',
   },
   -- {
   --   "nvim-treesitter/nvim-treesitter",
@@ -319,8 +337,7 @@ return (require("lazy")).setup({
     config = function() require("arborist_init") end,
   },
   "RRethy/nvim-treesitter-endwise",
-  { "petertriho/nvim-scrollbar", config = true },
-  { "mbbill/undotree", lazy = true, cmd = "UndotreeToggle" },
+  -- { "mbbill/undotree", lazy = true, cmd = "UndotreeToggle" },
   {
     "lewis6991/gitsigns.nvim",
     -- dependencies = { "nvim-lua/plenary.nvim" },
@@ -345,8 +362,16 @@ return (require("lazy")).setup({
           }
         }
       })
-      require("scrollbar.handlers.gitsigns").setup()
-    end
+    end,
+    version = "*",
+  },
+  {
+    "petertriho/nvim-scrollbar",
+    config = true,
+    version = "*",
+    providers = {
+      gitsigns = true,
+    },
   },
   {
     "kevinhwang91/nvim-bqf",
@@ -355,42 +380,43 @@ return (require("lazy")).setup({
         delay_syntax = -1,
       },
     },
+    version = "*",
   },
-  {
-    "onsails/lspkind-nvim",
-    config = function()
-      return (require("lspkind")).init({
-        mode = "text_symbol",
-        symbol_map = {
-          Text = "  ",
-          Method = "  ",
-          Function = "  ",
-          Constructor = "  ",
-          Variable = "  ",
-          Class = "  ",
-          Interface = "  ",
-          Module = "  ",
-          Property = "  ",
-          Unit = "  ",
-          Value = "  ",
-          Enum = "  ",
-          Keyword = "  ",
-          Snippet = "  ",
-          Color = "  ",
-          File = "  ",
-          Folder = "  ",
-          EnumMember = "  ",
-          Constant = "  ",
-          Struct = "  ",
-          Field = "  ",
-          TypeParameter = "  ",
-          Event = "  ",
-          Operator = "  ",
-          Reference = "  ",
-        }
-      })
-    end
-  },
+  -- {
+  --   "onsails/lspkind-nvim",
+  --   config = function()
+  --     return (require("lspkind")).init({
+  --       mode = "text_symbol",
+  --       symbol_map = {
+  --         Text = "  ",
+  --         Method = "  ",
+  --         Function = "  ",
+  --         Constructor = "  ",
+  --         Variable = "  ",
+  --         Class = "  ",
+  --         Interface = "  ",
+  --         Module = "  ",
+  --         Property = "  ",
+  --         Unit = "  ",
+  --         Value = "  ",
+  --         Enum = "  ",
+  --         Keyword = "  ",
+  --         Snippet = "  ",
+  --         Color = "  ",
+  --         File = "  ",
+  --         Folder = "  ",
+  --         EnumMember = "  ",
+  --         Constant = "  ",
+  --         Struct = "  ",
+  --         Field = "  ",
+  --         TypeParameter = "  ",
+  --         Event = "  ",
+  --         Operator = "  ",
+  --         Reference = "  ",
+  --       }
+  --     })
+  --   end
+  -- },
   -- { "folke/tokyonight.nvim", opts = {
   --   sidebars = { "qf", "neo-tree", "FTerm", "packer" },
   --   transparent = true,
@@ -417,8 +443,9 @@ return (require("lazy")).setup({
       vim.g.mergetool_layout = "LmR"
       vim.g.mergetool_prefer_revision = "unmodified"
     end,
+    pin = true,
   },
-  { "smoka7/hop.nvim", lazy = true, config = true },
+  { "smoka7/hop.nvim", lazy = true, config = true , version = "*"},
   -- {
   --   "FluxxField/smart-motion.nvim",
   --   -- opts = {
@@ -525,7 +552,7 @@ return (require("lazy")).setup({
     }
   },
   { "windwp/nvim-ts-autotag", config = true },
-  { "ii14/lsp-command", lazy = true, cmd = { "Lsp" } },
+  -- { "ii14/lsp-command", lazy = true, cmd = { "Lsp" } },
   { "stevearc/dressing.nvim", opts = { select = { backend = { "telescope", "builtin" } } } },
   { cmd = { "NeoZoomToggle" }, config = true, lazy = true, "nyngwang/NeoZoom.lua" },
   {
@@ -536,6 +563,7 @@ return (require("lazy")).setup({
       { mode = "v", "<leader>gy" },
     },
     config = true,
+    pin = true,
   },
   -- { "j-hui/fidget.nvim", config = true, tag = "legacy" },
   {
@@ -546,14 +574,19 @@ return (require("lazy")).setup({
       { "natecraddock/telescope-zf-native.nvim" },
     },
     lazy = true,
+    version = "*",
   },
-  { "natecraddock/telescope-zf-native.nvim", lazy = true },
   {
-    "sindrets/diffview.nvim",
-    cmd = { "DiffviewFileHistory", "DiffviewOpen" },
-    config = function() require("diffview_init") end,
+    "natecraddock/telescope-zf-native.nvim",
     lazy = true,
+    version = "*",
   },
+  -- {
+  --   "sindrets/diffview.nvim",
+  --   cmd = { "DiffviewFileHistory", "DiffviewOpen" },
+  --   config = function() require("diffview_init") end,
+  --   lazy = true,
+  -- },
   "MunifTanjim/nui.nvim",
   -- {
   --   "bfredl/nvim-luadev",
@@ -590,20 +623,22 @@ return (require("lazy")).setup({
       local notify = require("notify")
       notify.setup({ background_colour = "#1F1F28" })
       vim.notify = notify
-    end
+    end,
+    version="*",
   },
   {
     "catgoose/nvim-colorizer.lua",
     event = "BufReadPre",
     opts = { options = {} },
   },
-  { "monaqa/dial.nvim", config = function() require("dial_init") end, lazy = true },
+  { "monaqa/dial.nvim", config = function() require("dial_init") end, lazy = true, version="*" },
   { "mizlan/iswap.nvim", lazy = true, opts = { flash_style = false, move_cursor = true } },
-  { "rcarriga/nvim-dap-ui", lazy = true, dependencies = { "nvim-neotest/nvim-nio" } },
+  { "rcarriga/nvim-dap-ui", lazy = true, dependencies = { "nvim-neotest/nvim-nio" }, version="*" },
   {
     "mfussenegger/nvim-dap",
     lazy = true,
     config = function() require("dap_init") end,
+    version="*",
   },
   -- {
   --   "leoluz/nvim-dap-go",
@@ -611,7 +646,7 @@ return (require("lazy")).setup({
   --   dependencies = { "mfussenegger/nvim-dap" },
   --   lazy = true,
   -- },
-  { "dstein64/vim-startuptime", lazy = true, cmd = { "StartupTime" } },
+  { "dstein64/vim-startuptime", lazy = true, cmd = { "StartupTime" }, versiion="*" },
   -- {
   --   "toppair/peek.nvim",
   --   build = "deno task --quiet build:fast",
@@ -673,10 +708,12 @@ return (require("lazy")).setup({
   {
     "backdround/improved-search.nvim",
     lazy = true,
+    pin = true,
   },
   {
     "zeioth/heirline-components.nvim",
     lazy = true,
+    version="*",
   },
   {
     "jdrupal-dev/parcel.nvim",
@@ -687,11 +724,13 @@ return (require("lazy")).setup({
     opts = { default_enabled = false },
     cmd = { "ParcelToggle" },
     ft = { "json", "toml" },
+    pin = true,
   },
   {
     "folke/ts-comments.nvim",
     opts = {},
     event = "VeryLazy",
+    version = "*",
   },
   -- "vim-denops/denops.vim",
   -- "vim-denops/denops-helloworld.vim",
@@ -745,4 +784,13 @@ return (require("lazy")).setup({
   --   require('lytmode').setup()
   -- end,
   -- "AlexvZyl/nordic.nvim",
-})
+}, {
+    -- git={
+      -- cooldown = 14400,
+      -- throttle = {
+      --   enabled = true,
+      --   rate = 2,
+      --   duration = 5 * 1000,
+      -- },
+    -- },
+  })

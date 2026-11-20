@@ -24,7 +24,7 @@ local function setup_treesitter()
   vim.treesitter.start()
   vim.opt_local.foldmethod = "expr"
   vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-  vim.opt_local.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  -- vim.opt_local.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 end
 
 augroups {
@@ -223,7 +223,7 @@ augroups {
       "FileType", {
       pattern = "json",
       callback = with_small_buf(function()
-        vim.keymap.set("n", "[j", function() vim.cmd("%!prettier --parser json") end,
+        vim.keymap.set("n", "[j", function() vim.cmd("%!jq") end,
           { buffer = true, silent = false })
         vim.keymap.set("n", "]j", function() return vim.cmd("%!jq -c") end,
           { buffer = true, silent = false })

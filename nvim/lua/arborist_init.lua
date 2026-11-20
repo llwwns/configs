@@ -3,6 +3,7 @@ require("arborist").setup({
   install_popular = false,
   prefer_wasm = false,
   fold = true,
+  disable = { indent = { "go" } },
   ensure_installed = {
     "go",
     "bash",
