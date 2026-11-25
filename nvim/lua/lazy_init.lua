@@ -553,8 +553,8 @@ return (require("lazy")).setup({
   },
   { "windwp/nvim-ts-autotag", config = true },
   -- { "ii14/lsp-command", lazy = true, cmd = { "Lsp" } },
-  { "stevearc/dressing.nvim", opts = { select = { backend = { "telescope", "builtin" } } } },
-  { cmd = { "NeoZoomToggle" }, config = true, lazy = true, "nyngwang/NeoZoom.lua" },
+  -- { "stevearc/dressing.nvim", opts = { select = { backend = { "telescope", "builtin" } } } },
+  -- { cmd = { "NeoZoomToggle" }, config = true, lazy = true, "nyngwang/NeoZoom.lua" },
   {
     "ruifm/gitlinker.nvim",
     lazy = true,
@@ -571,16 +571,16 @@ return (require("lazy")).setup({
     config = function() require("telescope_init") end,
     dependencies = {
       { "nvim-lua/plenary.nvim" },
-      { "natecraddock/telescope-zf-native.nvim" },
+      -- { "natecraddock/telescope-zf-native.nvim" },
     },
     lazy = true,
     version = "*",
   },
-  {
-    "natecraddock/telescope-zf-native.nvim",
-    lazy = true,
-    version = "*",
-  },
+  -- {
+  --   "natecraddock/telescope-zf-native.nvim",
+  --   lazy = true,
+  --   version = "*",
+  -- },
   -- {
   --   "sindrets/diffview.nvim",
   --   cmd = { "DiffviewFileHistory", "DiffviewOpen" },
