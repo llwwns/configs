@@ -301,6 +301,15 @@ return (require("lazy")).setup({
   --     })
   --   end,
   -- },
+  {
+    "Shougo/goda-skk.vim",
+    dependencies = { "Shougo/goda.vim" },
+    lazy = true,
+    keys = {
+      { mode = "i", "<Plug>(goda-skk-enable)" },
+      { mode = "c", "<Plug>(goda-skk-enable)" },
+    },
+  },
   { "powerman/vim-plugin-AnsiEsc", lazy = true, cmd = { "AnsiEsc" }, pin = true },
   -- {
   --   "numToStr/Comment.nvim",

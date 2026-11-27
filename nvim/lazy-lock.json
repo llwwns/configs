@@ -12,6 +12,8 @@
   "friendly-snippets": { "branch": "main", "commit": "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
   "gitlinker.nvim": { "branch": "master", "commit": "cc59f732f3d043b626c8702cb725c82e54d35c25" },
   "gitsigns.nvim": { "branch": "main", "commit": "a462f416e2ce4744531c6256252dee99a7d34a83" },
+  "goda-skk.vim": { "branch": "main", "commit": "f86e34940cef015eae38b09587adbe56b5427899" },
+  "goda.vim": { "branch": "main", "commit": "07743db8b622c8665a0cb4d3eae9021b036d4b13" },
   "heirline-components.nvim": { "branch": "main", "commit": "5ea9a16286c01b7c36d58c91903d1f8ff0b7ddeb" },
   "heirline.nvim": { "branch": "master", "commit": "fae936abb5e0345b85c3a03ecf38525b0828b992" },
   "hop.nvim": { "branch": "master", "commit": "08ddca799089ab96a6d1763db0b8adc5320bf050" },
