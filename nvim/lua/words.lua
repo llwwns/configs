@@ -82,19 +82,19 @@ require("cmp").register_source("words", source.new())
 ---@param tbl string[]
 ---@param str string
 ---@return integer
-local function lower_bound(tbl, str)
-  local l = 1
-  local r = #tbl + 1
-  while l + 1 < r do
-    local m = bit.rshift(l + r, 1)
-    if tbl[m] >= str then
-      r = m
-    else
-      l = m
-    end
-  end
-  return r
-end
+-- local function lower_bound(tbl, str)
+--   local l = 1
+--   local r = #tbl + 1
+--   while l + 1 < r do
+--     local m = bit.rshift(l + r, 1)
+--     if tbl[m] >= str then
+--       r = m
+--     else
+--       l = m
+--     end
+--   end
+--   return r
+-- end
 
 ---@param str string
 ---@param pre string
@@ -114,7 +114,7 @@ local function getlist(tbl, str, maxc, next)
   if #str < 4 then
     return
   end
-  local l = lower_bound(tbl, str)
+  local l = vim.list.bisect(tbl, str)
   for i = l, l + maxc - 1 do
     if i > #tbl then
       break

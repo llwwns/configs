@@ -219,7 +219,8 @@ return (require("lazy")).setup({
 
   {
     "nvim-neo-tree/neo-tree.nvim",
-    branch = "v3.x",
+    -- branch = "v3.x",
+    version = '3.*',
     lazy = true,
     ft = { "netrw" },
     cmd = { "Neotree" },
@@ -735,12 +736,12 @@ return (require("lazy")).setup({
     ft = { "json", "toml" },
     pin = true,
   },
-  {
-    "folke/ts-comments.nvim",
-    opts = {},
-    event = "VeryLazy",
-    version = "*",
-  },
+  -- {
+  --   "folke/ts-comments.nvim",
+  --   opts = {},
+  --   event = "VeryLazy",
+  --   version = "*",
+  -- },
   -- "vim-denops/denops.vim",
   -- "vim-denops/denops-helloworld.vim",
   -- {

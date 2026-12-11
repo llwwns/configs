@@ -32,8 +32,8 @@ augroups {
     {
       -- { "TextYankPost", "TextPutPost" }, {
       { "TextYankPost" }, {
-      -- callback = function() vim.hl.hl_op({ higroup = "Visual", timeout = 200 }) end,
-      callback = function() vim.highlight.on_yank({ higroup = "Visual", timeout = 200 }) end,
+      callback = function() vim.hl.hl_op({ higroup = "Visual", timeout = 200 }) end,
+      -- callback = function() vim.highlight.on_yank({ higroup = "Visual", timeout = 200 }) end,
       pattern = "*",
     } },
   },
