@@ -78,16 +78,16 @@ return (require("lazy")).setup({
   --     },
   --   },
   -- },
-  {
-    "mg979/vim-visual-multi",
-    lazy = true,
-    keys = {
-      { mode = "v", "<c-n>" },
-      "<c-n>", "<c-Up>", "<c-Down>",
-    },
-    init = function() vim.g.VM_theme = "codedark" end,
-    pin = true,
-  },
+  -- {
+  --   "mg979/vim-visual-multi",
+  --   lazy = true,
+  --   keys = {
+  --     { mode = "v", "<c-n>" },
+  --     "<c-n>", "<c-Up>", "<c-Down>",
+  --   },
+  --   init = function() vim.g.VM_theme = "codedark" end,
+  --   pin = true,
+  -- },
   {
     "godlygeek/tabular",
     lazy = true,
