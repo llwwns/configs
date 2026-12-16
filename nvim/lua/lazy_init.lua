@@ -304,12 +304,18 @@ return (require("lazy")).setup({
   -- },
   {
     "Shougo/goda-skk.vim",
+    version = "*",
     dependencies = { "Shougo/goda.vim" },
     lazy = true,
     keys = {
       { mode = "i", "<Plug>(goda-skk-enable)" },
       { mode = "c", "<Plug>(goda-skk-enable)" },
     },
+  },
+  {
+    "Shougo/goda.vim",
+    lazy = true,
+    version = "*",
   },
   { "powerman/vim-plugin-AnsiEsc", lazy = true, cmd = { "AnsiEsc" }, pin = true },
   -- {
@@ -656,7 +662,7 @@ return (require("lazy")).setup({
   --   dependencies = { "mfussenegger/nvim-dap" },
   --   lazy = true,
   -- },
-  { "dstein64/vim-startuptime", lazy = true, cmd = { "StartupTime" }, versiion="*" },
+  { "dstein64/vim-startuptime", lazy = true, cmd = { "StartupTime" }, version="*" },
   -- {
   --   "toppair/peek.nvim",
   --   build = "deno task --quiet build:fast",
