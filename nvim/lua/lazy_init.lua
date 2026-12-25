@@ -340,18 +340,18 @@ return (require("lazy")).setup({
     dependencies = { "rafamadriz/friendly-snippets" },
     version = '*',
   },
-  -- {
-  --   "nvim-treesitter/nvim-treesitter",
-  --   lazy = false,
-  --   branch = "main",
-  --   config = function() require("treesitter_init") end,
-  --   -- dependencies = { "https://gitlab.com/HiPhish/nvim-ts-rainbow2" },
-  -- },
   {
-    "arborist-ts/arborist.nvim",
+    "nvim-treesitter/nvim-treesitter",
     lazy = false,
-    config = function() require("arborist_init") end,
+    branch = "main",
+    config = function() require("treesitter_init") end,
+    -- dependencies = { "https://gitlab.com/HiPhish/nvim-ts-rainbow2" },
   },
+  -- {
+  --   "arborist-ts/arborist.nvim",
+  --   lazy = false,
+  --   config = function() require("arborist_init") end,
+  -- },
   "RRethy/nvim-treesitter-endwise",
   -- { "mbbill/undotree", lazy = true, cmd = "UndotreeToggle" },
   {

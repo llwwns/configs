@@ -18,7 +18,7 @@ require("arborist").setup({
     "dockerfile",
     "dot",
     "elixir",
-    "elm",
+    -- "elm",
     "erlang",
     -- "fennel",
     "fish",

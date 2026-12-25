@@ -17,7 +17,7 @@ require('nvim-treesitter').install {
   "dockerfile",
   "dot",
   "elixir",
-  "elm",
+  -- "elm",
   "erlang",
   "fennel",
   "fish",

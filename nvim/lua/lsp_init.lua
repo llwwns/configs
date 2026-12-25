@@ -252,3 +252,5 @@ vim.diagnostic.config({ update_in_insert = false })
 
 -- vim.lsp.enable("copilot")
 vim.lsp.inline_completion.enable(true)
+
+vim.lsp.enable('buf_ls')
